@@ -115,7 +115,9 @@
   @media (max-width: 940px) {
     .hero-grid { grid-template-columns: 1fr; }
     .hero-meta { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
-    .doc { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+    .doc { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
+    .doc > * { min-width: 0; }
+    .sec table { display: block; overflow-x: auto; }
     .toc { position: static; }
     .toc nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
     .toc a { grid-template-columns: 22px minmax(0, 1fr); }
