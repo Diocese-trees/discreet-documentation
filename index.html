@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documentation — D I S C R E E T</title>
+<meta name="description" content="The public record of D I S C R E E T: brand system, polarity language, twelve-page architecture, member dossier system, roadmap engine, build and hosting." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<style>
+  @font-face { font-family: "Bebas Neue"; src: url("./assets/fonts/BebasNeue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Special Elite"; src: url("./assets/fonts/SpecialElite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Pinyon Script"; src: url("./assets/fonts/PinyonScript.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("./assets/fonts/Cormorant.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("./assets/fonts/CormorantItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+  :root {
+    --bg: #000; --fg: #fff;
+    --g9: #141414; --g8: #2B2B2B; --g5: #6E6E6E; --g3: #C4C4C4; --g1: #F4F4F4;
+    --line: rgba(255,255,255,.18); --line-soft: rgba(255,255,255,.09);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: #fff; color: #000; }
+
+  .display { font-family: "Bebas Neue", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: .88; font-weight: 400; }
+  .mono { font-family: "Special Elite", "Courier New", monospace; text-transform: uppercase; letter-spacing: .14em; }
+  .label { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--g5); }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .topbar-in { max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { font-family: "Special Elite", monospace; font-size: 12px; letter-spacing: .5em; text-transform: uppercase; white-space: nowrap; }
+  .brand span { display: inline-block; }
+  .topnav { display: flex; gap: 26px; align-items: center; }
+  .topnav a { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--g3); }
+  .topnav a:hover { color: #fff; }
+  .topnav a.live { border: 1px solid var(--line); padding: 8px 12px; color: #fff; }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+
+  .hero { border-bottom: 1px solid var(--line); padding: 72px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(3.4rem, 9vw, 8.4rem); margin: 18px 0 0; letter-spacing: -.005em; }
+  .hero h1 em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; text-transform: none; font-size: .42em; letter-spacing: 0; display: block; margin-top: 8px; color: var(--g3); }
+  .hero-meta { border-left: 1px solid var(--line); padding-left: 24px; font-family: "Special Elite", monospace; font-size: 10px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: var(--g5); }
+  .hero-meta b { color: #fff; font-weight: 400; }
+  .lede { max-width: 62ch; margin-top: 28px; font-size: 15px; line-height: 1.8; color: var(--g3); }
+
+  .doc { display: grid; grid-template-columns: 236px minmax(0,1fr); gap: 72px; padding: 64px 0 96px; }
+  .toc { position: sticky; top: 84px; align-self: start; }
+  .toc .label { display: block; margin-bottom: 18px; }
+  .toc a { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line-soft); font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--g5); }
+  .toc a i { font-style: normal; color: var(--g8); }
+  .toc a:hover, .toc a.active { color: #fff; }
+  .toc a.active i { color: #fff; }
+  .toc-foot { margin-top: 26px; font-family: "Special Elite", monospace; font-size: 9px; line-height: 2; letter-spacing: .14em; text-transform: uppercase; color: var(--g5); }
+
+  .sec { padding: 54px 0 10px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .sec:first-child { border-top: 0; padding-top: 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 18px; }
+  .sec-num { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .2em; color: var(--g5); }
+  .sec h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); margin: 8px 0 6px; }
+  .sec h3 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; margin: 34px 0 10px; font-weight: 400; }
+  .sec p { max-width: 70ch; font-size: 14.5px; line-height: 1.85; color: var(--g3); }
+  .sec p strong { color: #fff; font-weight: 500; }
+  .sec p em { color: #fff; }
+  .sec ul, .sec ol { max-width: 70ch; padding-left: 18px; color: var(--g3); font-size: 14.5px; line-height: 1.85; }
+  .sec li { margin: 6px 0; }
+  .sec li::marker { color: var(--g5); }
+
+  .rule { height: 1px; background: var(--line-soft); margin: 30px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 900px; }
+  .card { border: 1px solid var(--line); padding: 20px 22px; }
+  .card .label { display: block; margin-bottom: 10px; }
+  .card p { margin: 0; font-size: 13.5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 13.5px; }
+  th { text-align: left; font-family: "Special Elite", monospace; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--g5); font-weight: 400; padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line-soft); color: var(--g3); vertical-align: top; }
+  td:first-child { color: #fff; white-space: nowrap; font-family: "Special Elite", monospace; font-size: 11px; letter-spacing: .08em; }
+  td code, p code, li code { font-family: "Special Elite", monospace; font-size: 11.5px; color: #fff; background: var(--g9); padding: 2px 5px; border: 1px solid var(--line-soft); }
+  pre { background: var(--g9); border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; margin: 16px 0; }
+  pre code { font-family: "Special Elite", "Courier New", monospace; font-size: 11.5px; line-height: 1.9; color: var(--g3); letter-spacing: .04em; }
+
+  .note { border-left: 2px solid #fff; padding: 4px 0 4px 18px; margin: 22px 0; max-width: 70ch; }
+  .note .label { display: block; margin-bottom: 4px; color: #fff; }
+  .note p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 17px; color: var(--g1); line-height: 1.6; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin: 18px 0; }
+  .sw { background: #000; padding: 14px; }
+  .sw .chip { height: 54px; border: 1px solid var(--line); margin-bottom: 10px; }
+  .sw .nm { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--g3); }
+  .sw .hx { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .1em; color: var(--g5); margin-top: 3px; }
+
+  .pill { display: inline-block; font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--line); padding: 4px 8px; color: var(--g3); margin: 0 6px 6px 0; }
+
+  .quote { font-family: "Pinyon Script", cursive; font-size: 2.1rem; color: #fff; margin: 18px 0 4px; }
+  .sig-meta { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--g5); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .foot .display { font-size: 1.6rem; }
+  .foot .label { line-height: 2; }
+
+  @media (max-width: 940px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-meta { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
+    .doc { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+    .toc { position: static; }
+    .toc nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .toc-foot { display: none; }
+    .cols { grid-template-columns: 1fr; }
+    .topnav a:not(.live) { display: none; }
+    .wrap { padding: 0 20px; }
+    .topbar-in { padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">D&nbsp;I&nbsp;S&nbsp;C&nbsp;R&nbsp;E&nbsp;E&nbsp;T</a>
+    <nav class="topnav">
+      <a href="https://diocese-trees.github.io/discreet/">Live site ↗</a>
+      <a href="https://diocese-trees.github.io/discreet-resources/">Resources ↗</a>
+      <a href="https://github.com/Diocese-trees/discreet">Source ↗</a>
+      <a class="live" href="./index.html">Documentation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">The public record / file 12 of 12</span>
+      <h1>DOCUMENTATION<em>the open file</em></h1>
+      <p class="lede">Everything needed to understand, extend or defend D I S C R E E T: the argument behind it, the brand it speaks in, the twelve pages, the twenty-eight dossiers, and the roadmap engine that turns a stranger into a plan.</p>
+    </div>
+    <div class="hero-meta">
+      <div><b>VERSION</b> 1.0</div>
+      <div><b>UPDATED</b> 29 / 11 / 2026</div>
+      <div><b>OWNER</b> AFSHAN SOHRAB</div>
+      <div><b>STATUS</b> LIVE</div>
+      <div><b>LICENCE</b> MARKS RESERVED</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap doc">
+  <aside class="toc">
+    <span class="label">Contents</span>
+    <nav id="toc">
+      <a href="#initiative"><i>01</i><span>The initiative</span></a>
+      <a href="#brand"><i>02</i><span>Brand system</span></a>
+      <a href="#polarity"><i>03</i><span>Polarity</span></a>
+      <a href="#architecture"><i>04</i><span>Architecture</span></a>
+      <a href="#dossiers"><i>05</i><span>Dossier system</span></a>
+      <a href="#roadmap"><i>06</i><span>Roadmap engine</span></a>
+      <a href="#build"><i>07</i><span>Build &amp; hosting</span></a>
+      <a href="#voice"><i>08</i><span>Voice &amp; standards</span></a>
+      <a href="#rights"><i>09</i><span>Rights &amp; attribution</span></a>
+      <a href="#record"><i>10</i><span>Change record</span></a>
+    </nav>
+    <div class="toc-foot">
+      A career-building initiative<br />from learner, by learners.<br /><br />
+      growth.discreet@gmail.com
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="sec" id="initiative">
+      <div class="sec-head"><span class="sec-num">01</span><span class="label">Origins</span></div>
+      <h2 class="display">THE INITIATIVE</h2>
+      <p><strong>D I S C R E E T</strong> is a career-building initiative that operates where learners actually are: <strong>schools, colleges, online spaces and ongoing projects</strong>. It is not a course, a bootcamp or a consultancy. It is a room with a standard in it.</p>
+      <p>The premise is deliberately small: people are not short of career advice. They are short of <strong>direction</strong>, and of one honest room where work can be shown and judged. So the initiative does three things and refuses the rest.</p>
+      <ul>
+        <li><strong>Unlearn first.</strong> Most learners arrive carrying borrowed scripts — degree equals career, visibility equals value, credentials precede craft. The first session is subtraction, not addition.</li>
+        <li><strong>Add less, subtract more.</strong> A profile, a sentence, one piece of proof. Every artefact is stripped until only the defensible parts remain.</li>
+        <li><strong>Prove it in public.</strong> Direction is only real when it survives contact with an audience, a deadline or a client.</li>
+      </ul>
+      <div class="note">
+        <span class="label">The line</span>
+        <p>“Why keep seeking career advice when you already have a direction.”</p>
+      </div>
+      <h3>Operating principles</h3>
+      <div class="cols">
+        <div class="card"><span class="label">01 / No lecture theatre</span><p>Sessions are working rooms. Nobody performs expertise at the front for an hour.</p></div>
+        <div class="card"><span class="label">02 / Proof over promise</span><p>A member’s value is demonstrated by artefacts, not adjectives.</p></div>
+        <div class="card"><span class="label">03 / Small and documented</span><p>Every project leaves a trace that the next learner can use.</p></div>
+        <div class="card"><span class="label">04 / Designed, not decorated</span><p>The visual language is a discipline. It is not there to impress; it is there to hold a standard.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="brand">
+      <div class="sec-head"><span class="sec-num">02</span><span class="label">Identity</span></div>
+      <h2 class="display">BRAND SYSTEM</h2>
+      <p>The identity is built from four typefaces, seven neutral values, three dark plates and one mark. Nothing else is permitted. The restraint is the brand.</p>
+
+      <h3>Wordmark</h3>
+      <p>The display wordmark is always split: <strong>DISCRE / ET——</strong>. The break is intentional — it forces the eye to complete the word, which is the same thing the initiative asks of a learner. The trailing rule is part of the mark, not an underline. Never set <code>DISCREET</code> as a single unbroken word at display sizes; the monogram-style <strong>D I S C R E E T</strong> with wide tracking is the only other sanctioned form, used for small labels and navigation.</p>
+
+      <h3>The seal</h3>
+      <p>A circular seal carries the clasped hands, the word <strong>DISCREET</strong> and the line <strong>Afshan / DESIGNED BY</strong>. It is used at small sizes — footer, credits, documentary plates — and is never recoloured outside the neutral palette. It is a signature, not a badge.</p>
+
+      <h3>Typography</h3>
+      <table>
+        <thead><tr><th>Family</th><th>Role</th><th>Rules</th></tr></thead>
+        <tbody>
+          <tr><td>Bebas Neue</td><td>Display, page titles, numbers</td><td>Always uppercase, tight leading (0.86–0.9), never below 20px, never letterspaced wide.</td></tr>
+          <tr><td>Special Elite</td><td>Subtitles, metadata, quotes, form fields, labels</td><td>Typewriter. Uppercase with 0.14–0.24em tracking for labels; sentence case for quoted speech.</td></tr>
+          <tr><td>Pinyon Script</td><td>Signatures only</td><td>“Afshan”, member signatures, the dossier stamp. Never used for headings or body copy.</td></tr>
+          <tr><td>Cormorant Garamond</td><td>Poetic notes, philosophy lines</td><td>Italic 400 or 600. Used for the sentence that carries the feeling, never for instructions.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Colour</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#000"></div><div class="nm">Void</div><div class="hx">#000000</div></div>
+        <div class="sw"><div class="chip" style="background:#fff"></div><div class="nm">Paper</div><div class="hx">#FFFFFF</div></div>
+        <div class="sw"><div class="chip" style="background:#141414"></div><div class="nm">Gray 900</div><div class="hx">#141414</div></div>
+        <div class="sw"><div class="chip" style="background:#2B2B2B"></div><div class="nm">Gray 800</div><div class="hx">#2B2B2B</div></div>
+        <div class="sw"><div class="chip" style="background:#6E6E6E"></div><div class="nm">Gray 500</div><div class="hx">#6E6E6E</div></div>
+        <div class="sw"><div class="chip" style="background:#C4C4C4"></div><div class="nm">Gray 300</div><div class="hx">#C4C4C4</div></div>
+        <div class="sw"><div class="chip" style="background:#F4F4F4"></div><div class="nm">Gray 100</div><div class="hx">#F4F4F4</div></div>
+        <div class="sw"><div class="chip" style="background:#4A040E"></div><div class="nm">Plate / Oxblood</div><div class="hx">#4A040E</div></div>
+        <div class="sw"><div class="chip" style="background:#0A1628"></div><div class="nm">Plate / Abyss</div><div class="hx">#0A1628</div></div>
+        <div class="sw"><div class="chip" style="background:#1E1326"></div><div class="nm">Plate / Aubergine</div><div class="hx">#1E1326</div></div>
+      </div>
+      <p>The three plate colours are <strong>only</strong> legal inside visual frames — image tints, mockup backgrounds, dossier plates. They never appear as a UI surface, a button, a border or a text colour.</p>
+
+      <h3>Geometry and motion</h3>
+      <ul>
+        <li>Borders are exactly <strong>1px</strong>. Radius is <strong>0</strong>. There are no drop shadows, blurs or gradients in the interface.</li>
+        <li>All transitions use <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. The standard duration is <strong>0.35s</strong>; scroll-linked marks are continuous.</li>
+        <li>The In’yō mark rotates with scroll. Dashed vectors draw themselves once, via <code>stroke-dashoffset</code>.</li>
+        <li>Hover on a card inverts it — the card becomes the ink, the type becomes the ground.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="polarity">
+      <div class="sec-head"><span class="sec-num">03</span><span class="label">Two forces, one system</span></div>
+      <h2 class="display">POLARITY</h2>
+      <p>The site can be read in three polarities. The visitor chooses; the content must hold in all of them. This is both a visual device and an editorial test — if a section only works on black, it is not finished.</p>
+      <table>
+        <thead><tr><th>Mode</th><th>Ground</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>YIN</td><td>Black</td><td>Default. White ink, dimmed metadata. The reflective register.</td></tr>
+          <tr><td>YANG</td><td>White</td><td>Full inversion. Black ink on paper. The declarative register.</td></tr>
+          <tr><td>GRAY</td><td>Alternating</td><td>Every second section flips polarity, producing a split rhythm down the page.</td></tr>
+        </tbody>
+      </table>
+      <p>Implementation: the choice is written to <code>document.documentElement.dataset.mode</code> and persisted under the key <code>discreet-mode</code> in <code>localStorage</code>. Tokens are CSS custom properties (<code>--bg</code>, <code>--fg</code>, <code>--muted</code>, <code>--dim</code>, <code>--line</code>), so a single attribute re-themes the entire application without re-rendering React.</p>
+<pre><code>html[data-mode="gray"] .page > .route > section:nth-child(even) {
+  --bg: #000; --fg: #fff;
+  --muted: #9e9e9e; --dim: #6e6e6e;
+  --line: rgba(255,255,255,.18);
+}</code></pre>
+      <p>Section-level surfaces that carry imagery use <code>--plate-oxblood</code>, <code>--plate-abyss</code> or <code>--plate-aubergine</code> as a tint over grayscale photography — never as a fill on interactive elements.</p>
+    </section>
+
+    <section class="sec" id="architecture">
+      <div class="sec-head"><span class="sec-num">04</span><span class="label">Twelve doors</span></div>
+      <h2 class="display">ARCHITECTURE</h2>
+      <p>Twelve pages, one argument, no orphans. Every route is reachable from the index drawer and from the footer; nothing is stranded.</p>
+      <table>
+        <thead><tr><th>#</th><th>Route</th><th>Intent</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>/</td><td>State the problem and the posture. Split wordmark, rotating In’yō, two doors in.</td></tr>
+          <tr><td>02</td><td>/why-discreet</td><td>Name the advice surplus and the direction deficit. The case for unlearning.</td></tr>
+          <tr><td>03</td><td>/mission-vision-goal</td><td>One sentence each, separated by plates. No mission-statement fog.</td></tr>
+          <tr><td>04</td><td>/who-is-it-for</td><td>Four arenas — schools, colleges, online, projects — and the person inside each.</td></tr>
+          <tr><td>05</td><td>/master-of-gray</td><td>The synthesis seat: strategy, sequencing, the whole board.</td></tr>
+          <tr><td>06</td><td>/master-of-yin</td><td>The depth seat: craft, identity, the thing itself.</td></tr>
+          <tr><td>07</td><td>/master-of-yang</td><td>The velocity seat: visibility, audience, the room.</td></tr>
+          <tr><td>08</td><td>/mentors</td><td>The council and its code. Eight mentors, three rules of entry.</td></tr>
+          <tr><td>09</td><td>/partners-brands</td><td>The exchange: official partners, allied brands, the line we do not cross.</td></tr>
+          <tr><td>10</td><td>/projects-impact</td><td>Seven projects as evidence, with numbers that can be checked.</td></tr>
+          <tr><td>11</td><td>/roadmap</td><td>The engine: four steps to a personal dossier.</td></tr>
+          <tr><td>12</td><td>/team</td><td>Twenty-eight dossiers, filterable, each with an embedded drawer and a standalone page.</td></tr>
+        </tbody>
+      </table>
+      <p>Plus <code>/team/:slug</code> (twenty-eight standalone member pages) and a 404 that lists all twelve doors rather than apologising.</p>
+
+      <h3>Application shell</h3>
+      <ul>
+        <li><strong>Nav</strong> — fixed, 1px rule, index button, polarity switch, roadmap call-to-action.</li>
+        <li><strong>IndexDrawer</strong> — full-height route index, 01–12, with the current page marked.</li>
+        <li><strong>ScrollProgress</strong> — a hairline progress rule at the top of the viewport.</li>
+        <li><strong>Footer</strong> — page index, council links, contact, the seal, and the permanent Afshan Sohrab attribution.</li>
+        <li><strong>Cursor</strong> — a magnetic dot that expands over interactive elements (desktop only).</li>
+        <li><strong>ScrollReset</strong> — restores the top of the page on route change, except when a drawer is open.</li>
+      </ul>
+      <p>Routing runs through <code>react-router-dom</code> 7. The router is chosen at runtime: <code>HashRouter</code> on <code>file://</code> or when <code>VITE_ROUTER=hash</code> is set, otherwise <code>BrowserRouter</code>. That single switch is what allows the same source to serve a server, GitHub Pages, and a downloaded folder.</p>
+    </section>
+
+    <section class="sec" id="dossiers">
+      <div class="sec-head"><span class="sec-num">05</span><span class="label">Twenty-eight files</span></div>
+      <h2 class="display">DOSSIER SYSTEM</h2>
+      <p>The collective holds twenty-eight names: <strong>6 masters, 8 mentors, 14 creative and operations members</strong>. Each one is a record in <code>src/data/team.ts</code>, typed as <code>Member</code>.</p>
+
+      <h3>Data model</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>slug</td><td>Route key. Must be unique and URL-safe; it is the whole address of a standalone page.</td></tr>
+          <tr><td>name / initials</td><td>Monumental display name and the two-letter monogram used in cards and heroes.</td></tr>
+          <tr><td>council</td><td>Master of Gray / Yin / Yang, Mentor, or Creative &amp; Ops.</td></tr>
+          <tr><td>filters[]</td><td>Which chips on <code>/team</code> surface the member.</td></tr>
+          <tr><td>role / domain</td><td>What they hold, and the field it sits in.</td></tr>
+          <tr><td>polarity</td><td>Yin / Yang / Gray integers that must sum to 100; rendered as the balance meter.</td></tr>
+          <tr><td>quote / quoteSource</td><td>Verbatim line and its provenance. No invented quotes.</td></tr>
+          <tr><td>bio</td><td>One paragraph, factual, third person.</td></tr>
+          <tr><td>capabilities[]</td><td>Two to four cards: title, body, tag.</td></tr>
+          <tr><td>proof[]</td><td>Milestones with a label and a detail — the evidence row.</td></tr>
+          <tr><td>tint</td><td>Which plate colour the member’s surfaces use: oxblood, abyss, aubergine or ink.</td></tr>
+          <tr><td>featured</td><td>Marks the seat that leads the council.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Two surfaces, one record</h3>
+      <div class="cols">
+        <div class="card">
+          <span class="label">A / Embedded drawer</span>
+          <p>Opening a card on <code>/team</code> slides a drawer from the right. The page behind it does not move, scroll is locked rather than reset, Escape closes it, and focus returns to the card that opened it. The drawer holds the badge, monogram, role, quote, bio, balance meter, capabilities and a full-width link to the standalone page.</p>
+        </div>
+        <div class="card">
+          <span class="label">B / Standalone page</span>
+          <p><code>/team/:slug</code> carries a breadcrumb back to the collective, a file number, a 220px monogram plate, the name at up to 8rem, role and domain, the signature philosophy with a Pinyon signature and seal, the balance meter, capability cards, milestones, and a typewriter inquiry form that assembles a <code>mailto:</code> with an encoded subject and body.</p>
+        </div>
+      </div>
+
+      <h3>Adding a member</h3>
+      <ol>
+        <li>Append one object to <code>team</code> in <code>src/data/team.ts</code>. Polarity must total 100.</li>
+        <li>Choose a <code>tint</code> and add the correct <code>filters</code> entry; the chips and counts derive from the data.</li>
+        <li>No route work is required — <code>/team/:slug</code> resolves from <code>memberBySlug</code>. A missing slug renders a bounded not-found state rather than a blank page.</li>
+        <li>Run <code>npm run build</code>. The roster count, council totals and filter counts update themselves.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="roadmap">
+      <div class="sec-head"><span class="sec-num">06</span><span class="label">The instrument</span></div>
+      <h2 class="display">ROADMAP ENGINE</h2>
+      <p>The roadmap is not a quiz. It is a four-step instrument that ends in a document the visitor can print, keep and act on. Each step gates the next; nothing advances on an empty answer.</p>
+      <table>
+        <thead><tr><th>Step</th><th>Question</th><th>Gate to continue</th></tr></thead>
+        <tbody>
+          <tr><td>01 ARENA</td><td>Where are you standing — school, college, online, project?</td><td>One arena selected.</td></tr>
+          <tr><td>02 UNLEARN</td><td>Which borrowed scripts are you still carrying?</td><td>At least three myths marked.</td></tr>
+          <tr><td>03 LIBRARY</td><td>What can you already do, honestly?</td><td>At least two skills selected.</td></tr>
+          <tr><td>04 CALIBRATE</td><td>Four forced choices between depth and velocity.</td><td>All four answered.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Scoring</h3>
+      <p>Each calibration option carries a trait: <code>yin</code>, <code>yang</code> or <code>gray</code>. Counts are converted to percentages; gray is the remainder so the three always total 100. A tie resolves to <strong>gray</strong> — the synthesis seat — because an unresolved polarity is a strategy, not an error.</p>
+<pre><code>yinPct  = round(yin  / 4 * 100)
+yangPct = round(yang / 4 * 100)
+grayPct = 100 - yinPct - yangPct</code></pre>
+
+      <h3>The dossier</h3>
+      <p>Step five renders a monochrome typewriter document on paper white: file meta (arena, venue, profile), the read, a <strong>30 / 60 / 90 day plan</strong>, what to unlearn, the basic library, recommended guides drawn from the roster, and a venue sequence. A stamp reads <strong>ALREADY HERE</strong>.</p>
+      <p>Two exits: <strong>PRINT / SAVE PDF</strong> via a dedicated <code>@page</code> A4 stylesheet that hides navigation, hero and controls; and <strong>DOWNLOAD DOSSIER</strong>, which assembles a self-contained HTML file in a Blob — inline styles, system typewriter stack, no dependencies — and saves it as <code>discreet-dossier-&lt;call-sign&gt;.html</code>.</p>
+    </section>
+
+    <section class="sec" id="build">
+      <div class="sec-head"><span class="sec-num">07</span><span class="label">Where it lives</span></div>
+      <h2 class="display">BUILD &amp; HOSTING</h2>
+      <p>One repository, three build profiles. React 19, TypeScript 5.7, Vite 6, Tailwind CSS v4 and a hand-written design system. Framer Motion for movement; no component library.</p>
+      <table>
+        <thead><tr><th>Command</th><th>Output</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>npm run dev</td><td>—</td><td>Local development with HMR.</td></tr>
+          <tr><td>npm run build</td><td>dist/</td><td>Any server that can rewrite routes to index.html.</td></tr>
+          <tr><td>npm run build:pages</td><td>dist-pages/</td><td>GitHub Pages: hash routing, relative base, patched <code>&lt;base href="./"&gt;</code>.</td></tr>
+          <tr><td>npm run build:offline</td><td>dist-offline/</td><td>Single IIFE bundle with inlined fonts; opens from <code>file://</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Hosting</h3>
+      <p>The live site is served by GitHub Pages from the <code>gh-pages</code> branch of <code>Diocese-trees/discreet</code> at <strong>https://diocese-trees.github.io/discreet/</strong>. Because the site sits under a repository sub-path, three things must stay true:</p>
+      <ul>
+        <li><code>base: './'</code> in Vite, so every asset URL is relative.</li>
+        <li><code>VITE_ROUTER=hash</code>, so deep links such as <code>#/team/afshan-sohrab</code> survive a refresh without a 404 fallback.</li>
+        <li><code>scripts/finish-pages.mjs</code> rewrites the static base tag and favicon to relative paths after the build.</li>
+      </ul>
+      <p>Public assets resolve through <code>asset()</code>, which joins the path to <code>document.baseURI</code>. That is what lets a single code path serve a domain root, a sub-path, and a local folder.</p>
+
+      <h3>Offline</h3>
+      <p><code>vite.offline.config.ts</code> emits one classic IIFE script and inlines every font and image under the asset limit. A post-build step converts the module tag to a deferred classic script and strips modulepreload links, because Chrome refuses module scripts from <code>file://</code>.</p>
+      <div class="note">
+        <span class="label">Rule of thumb</span>
+        <p>If it does not survive being opened from a folder on a laptop with no internet, it is not finished.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="voice">
+      <div class="sec-head"><span class="sec-num">08</span><span class="label">How it speaks</span></div>
+      <h2 class="display">VOICE &amp; STANDARDS</h2>
+      <p>The voice is declarative, unsentimental and short. It assumes an intelligent reader who is tired of being marketed to. It never exclaims.</p>
+      <ul>
+        <li><strong>No placeholders.</strong> No Lorem ipsum, no <code>[Insert Name]</code>, no “coming soon”. If a fact is unknown, the sentence is rewritten until it is true.</li>
+        <li><strong>No invented testimony.</strong> Every quote carries a source standard: verbatim, or drawn from a core document.</li>
+        <li><strong>Sentences carry one idea.</strong> If a sentence needs a semicolon to survive, it is two sentences.</li>
+        <li><strong>Numbers are checkable.</strong> Counts on the site derive from data, never typed twice.</li>
+        <li><strong>Every page ends in attribution.</strong> The Afshan Sohrab line is permanent and non-negotiable.</li>
+      </ul>
+      <p>Accessibility is part of the standard: focus states are visible, drawers trap and restore focus, images carry alt text, and the interface remains legible in all three polarities. Motion is suppressed under <code>prefers-reduced-motion</code>.</p>
+    </section>
+
+    <section class="sec" id="rights">
+      <div class="sec-head"><span class="sec-num">09</span><span class="label">Ownership</span></div>
+      <h2 class="display">RIGHTS &amp; ATTRIBUTION</h2>
+      <p>The name, the split wordmark, the seal and the In’yō composition belong to D I S C R E E T. Editorial use with credit is welcome; merchandise, derivative marks and paid use require written permission.</p>
+      <p>Photographic plates may be reproduced for coverage of the initiative with the credit line below. Typefaces are used under the SIL Open Font License: Bebas Neue, Special Elite, Pinyon Script and Cormorant Garamond.</p>
+      <div class="quote">Afshan</div>
+      <div class="sig-meta">Designed by Afshan Sohrab — Master of Yin</div>
+      <p style="margin-top:26px">Requests, partnerships and corrections: <strong>growth.discreet@gmail.com</strong></p>
+    </section>
+
+    <section class="sec" id="record">
+      <div class="sec-head"><span class="sec-num">10</span><span class="label">Trace</span></div>
+      <h2 class="display">CHANGE RECORD</h2>
+      <table>
+        <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>1.0</td><td>29 / 11 / 2026</td><td>Public release. Twelve pages, twenty-eight dossiers, roadmap engine, three build targets, GitHub Pages hosting.</td></tr>
+        </tbody>
+      </table>
+      <p>This record is maintained alongside the source at <a href="https://github.com/Diocese-trees/discreet" style="border-bottom:1px solid #6E6E6E">github.com/Diocese-trees/discreet</a>. Changes to the brand system or the dossier model must be recorded here before they ship.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="label">D I S C R E E T — documentation</div>
+      <div class="display" style="margin-top:6px">THE OPEN FILE</div>
+      <div class="label" style="margin-top:10px">growth.discreet@gmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label">Designed by Afshan Sohrab — Master of Yin</div>
+      <div class="display" style="font-size:1.2rem;margin-top:6px">AFSHAN SOHRAB</div>
+      <div class="label" style="margin-top:8px">© 2026 D I S C R E E T</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const links = [...document.querySelectorAll('#toc a')]
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')))
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id))
+    })
+  }, { rootMargin: '-15% 0px -70% 0px' })
+  secs.forEach(s => s && obs.observe(s))
+</script>
+</body>
+</html>
