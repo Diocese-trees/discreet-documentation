@@ -6,129 +6,8 @@
 <title>Documentation — D I S C R E E T</title>
 <meta name="description" content="The public record of D I S C R E E T: brand system, polarity language, twelve-page architecture, member dossier system, roadmap engine, build and hosting." />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<style>
-  @font-face { font-family: "Bebas Neue"; src: url("./assets/fonts/BebasNeue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Special Elite"; src: url("./assets/fonts/SpecialElite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Pinyon Script"; src: url("./assets/fonts/PinyonScript.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Cormorant Garamond"; src: url("./assets/fonts/Cormorant.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Cormorant Garamond"; src: url("./assets/fonts/CormorantItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-
-  :root {
-    --bg: #000; --fg: #fff;
-    --g9: #141414; --g8: #2B2B2B; --g5: #6E6E6E; --g3: #C4C4C4; --g1: #F4F4F4;
-    --line: rgba(255,255,255,.18); --line-soft: rgba(255,255,255,.09);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: #fff; color: #000; }
-
-  .display { font-family: "Bebas Neue", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: .88; font-weight: 400; }
-  .mono { font-family: "Special Elite", "Courier New", monospace; text-transform: uppercase; letter-spacing: .14em; }
-  .label { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--g5); }
-  .serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; }
-
-  .topbar {
-    position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.92);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-  }
-  .topbar-in { max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { font-family: "Special Elite", monospace; font-size: 12px; letter-spacing: .5em; text-transform: uppercase; white-space: nowrap; }
-  .brand span { display: inline-block; }
-  .topnav { display: flex; gap: 26px; align-items: center; }
-  .topnav a { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--g3); }
-  .topnav a:hover { color: #fff; }
-  .topnav a.live { border: 1px solid var(--line); padding: 8px 12px; color: #fff; }
-
-  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
-
-  .hero { border-bottom: 1px solid var(--line); padding: 72px 0 56px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: end; }
-  .hero h1 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(3.4rem, 9vw, 8.4rem); margin: 18px 0 0; letter-spacing: -.005em; }
-  .hero h1 em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; text-transform: none; font-size: .42em; letter-spacing: 0; display: block; margin-top: 8px; color: var(--g3); }
-  .hero-meta { border-left: 1px solid var(--line); padding-left: 24px; font-family: "Special Elite", monospace; font-size: 9px; line-height: 2.2; letter-spacing: .12em; text-transform: uppercase; color: var(--g5); }
-  .hero-meta b { color: #fff; font-weight: 400; }
-  .lede { max-width: 62ch; margin-top: 28px; font-size: 15px; line-height: 1.8; color: var(--g3); }
-
-  .doc { display: grid; grid-template-columns: 236px minmax(0,1fr); gap: 72px; padding: 64px 0 96px; }
-  .toc { position: sticky; top: 84px; align-self: start; }
-  .toc .label { display: block; margin-bottom: 18px; }
-  .toc a { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line-soft); font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--g5); }
-  .toc a i { font-style: normal; color: var(--g8); }
-  .toc a:hover, .toc a.active { color: #fff; }
-  .toc a.active i { color: #fff; }
-  .toc-foot { margin-top: 26px; font-family: "Special Elite", monospace; font-size: 9px; line-height: 2; letter-spacing: .14em; text-transform: uppercase; color: var(--g5); }
-
-  .sec { padding: 54px 0 10px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-  .sec:first-child { border-top: 0; padding-top: 0; }
-  .sec-head { display: flex; align-items: baseline; gap: 18px; }
-  .sec-num { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: .2em; color: var(--g5); }
-  .sec h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); margin: 8px 0 6px; }
-  .sec h3 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; margin: 34px 0 10px; font-weight: 400; }
-  .sec p { max-width: 70ch; font-size: 14.5px; line-height: 1.85; color: var(--g3); }
-  .sec p strong { color: #fff; font-weight: 500; }
-  .sec p em { color: #fff; }
-  .sec ul, .sec ol { max-width: 70ch; padding-left: 18px; color: var(--g3); font-size: 14.5px; line-height: 1.85; }
-  .sec li { margin: 6px 0; }
-  .sec li::marker { color: var(--g5); }
-
-  .rule { height: 1px; background: var(--line-soft); margin: 30px 0; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 900px; }
-  .card { border: 1px solid var(--line); padding: 20px 22px; }
-  .card .label { display: block; margin-bottom: 10px; }
-  .card p { margin: 0; font-size: 13.5px; }
-
-  table { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 13.5px; }
-  th { text-align: left; font-family: "Special Elite", monospace; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--g5); font-weight: 400; padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); }
-  td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line-soft); color: var(--g3); vertical-align: top; }
-  td:first-child { color: #fff; white-space: nowrap; font-family: "Special Elite", monospace; font-size: 11px; letter-spacing: .08em; }
-  td code, p code, li code { font-family: "Special Elite", monospace; font-size: 11.5px; color: #fff; background: var(--g9); padding: 2px 5px; border: 1px solid var(--line-soft); }
-  pre { background: var(--g9); border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; margin: 16px 0; }
-  pre code { font-family: "Special Elite", "Courier New", monospace; font-size: 11.5px; line-height: 1.9; color: var(--g3); letter-spacing: .04em; }
-
-  .note { border-left: 2px solid #fff; padding: 4px 0 4px 18px; margin: 22px 0; max-width: 70ch; }
-  .note .label { display: block; margin-bottom: 4px; color: #fff; }
-  .note p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 17px; color: var(--g1); line-height: 1.6; }
-
-  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin: 18px 0; }
-  .sw { background: #000; padding: 14px; }
-  .sw .chip { height: 54px; border: 1px solid var(--line); margin-bottom: 10px; }
-  .sw .nm { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--g3); }
-  .sw .hx { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .1em; color: var(--g5); margin-top: 3px; }
-
-  .nowrap { white-space: nowrap; }
-  .pill { display: inline-block; font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--line); padding: 4px 8px; color: var(--g3); margin: 0 6px 6px 0; }
-
-  .quote { font-family: "Pinyon Script", cursive; font-size: 2.1rem; color: #fff; margin: 18px 0 4px; }
-  .sig-meta { font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--g5); }
-
-  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; }
-  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
-  .foot .display { font-size: 1.6rem; }
-  .foot .label { line-height: 2; }
-
-  @media (max-width: 940px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-meta { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
-    .doc { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
-    .doc > * { min-width: 0; }
-    .sec table { display: block; overflow-x: auto; }
-    .toc { position: static; }
-    .toc nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
-    .toc a { grid-template-columns: 22px minmax(0, 1fr); }
-    .toc a span { min-width: 0; overflow-wrap: anywhere; }
-    .toc-foot { display: none; }
-    .cols { grid-template-columns: 1fr; }
-    .topnav a:not(.live) { display: none; }
-    .wrap { padding: 0 20px; }
-    .topbar-in { padding: 12px 20px; }
-  }
-</style>
+<link rel="stylesheet" href="./assets/docs.css" />
+<link rel="stylesheet" href="./assets/article.css" />
 </head>
 <body>
 
@@ -183,6 +62,28 @@
   </aside>
 
   <main>
+
+    <div class="label" style="display:block;margin-bottom:12px">Papers / read first</div>
+    <div class="doc-links">
+      <a href="./executive-report.html">
+        <span class="k">Document 01 · Executive</span>
+        <span class="t">The Executive Report</span>
+        <span class="d">The case in one sitting: the problem, the intervention, the digital layer, the model, targets and risks.</span>
+        <span class="go">Read the report →</span>
+      </a>
+      <a href="./tool-stack.html">
+        <span class="k">Document 02 · Engineering</span>
+        <span class="t">The Tool Stack</span>
+        <span class="d">Every layer from React 19 to GitHub Pages: libraries, design tokens, build targets, quality gates.</span>
+        <span class="go">Read the stack →</span>
+      </a>
+      <a href="./why-discreet.html">
+        <span class="k">Document 03 · Doctrine</span>
+        <span class="t">Why D I S C R E E T</span>
+        <span class="d">The argument behind the site: the five borrowed scripts, the split name, the four arenas, the refusal.</span>
+        <span class="go">Read the why →</span>
+      </a>
+    </div>
 
     <section class="sec" id="initiative">
       <div class="sec-head"><span class="sec-num">01</span><span class="label">Origins</span></div>

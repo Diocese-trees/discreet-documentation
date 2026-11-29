@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tool Stack — D I S C R E E T</title>
+<meta name="description" content="The full tool stack behind D I S C R E E T: React 19, TypeScript, Vite 6, Tailwind v4, Framer Motion, the design tokens, three build targets and the deployment path." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/docs.css" />
+<link rel="stylesheet" href="./assets/article.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">D&nbsp;I&nbsp;S&nbsp;C&nbsp;R&nbsp;E&nbsp;E&nbsp;T</a>
+    <nav class="topnav">
+      <a href="https://diocese-trees.github.io/discreet/">Live site ↗</a>
+      <a href="https://diocese-trees.github.io/discreet-resources/">Resources ↗</a>
+      <a href="https://github.com/Diocese-trees/discreet">Source ↗</a>
+      <a class="live" href="./">Documentation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-hero">
+  <div class="wrap">
+    <span class="label">Document 02 / Engineering</span>
+    <h1>TOOL STACK</h1>
+    <p class="standfirst">Every layer, every version, and the reason it is there. If a dependency cannot justify its weight in one sentence, it is not in the build.</p>
+    <div class="article-meta">
+      <div>Scope<b>Website + docs + resources</b></div>
+      <div>Version<b>1.0 — public</b></div>
+      <div>Date<b>29 November 2026</b></div>
+      <div>Checked by<b>npm run build</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="article">
+  <aside class="article-nav">
+    <a class="back" href="./">← Documentation</a>
+    <span class="label">On this page</span>
+    <a href="#overview">Overview</a>
+    <a href="#layers">Layers</a>
+    <a href="#tokens">Design tokens</a>
+    <a href="#motion">Motion</a>
+    <a href="#builds">Build targets</a>
+    <a href="#repo">Repository map</a>
+    <a href="#deploy">Deployment</a>
+    <a href="#quality">Quality gates</a>
+    <a href="#decisions">Decision log</a>
+    <a href="#limits">Known limits</a>
+    <a href="#upgrade">Upgrade path</a>
+  </aside>
+
+  <main class="article-body">
+
+    <h2 id="overview" style="margin-top:0">Overview</h2>
+    <p>The stack is intentionally thin: a client-rendered React application, no server, no database, no CMS, no third-party runtime calls. Content is typed data in the repository, the build is static, and hosting is GitHub Pages. That choice keeps the surface auditable and makes the site portable to any static host — or to a folder on a laptop.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="n">0</div><div class="l">Servers, databases, trackers</div></div>
+      <div class="kpi"><div class="n">03</div><div class="l">Build targets from one source</div></div>
+      <div class="kpi"><div class="n">600</div><div class="l">KB bundle, 182 KB gzipped</div></div>
+      <div class="kpi"><div class="n">100%</div><div class="l">Self-hosted assets</div></div>
+    </div>
+
+    <h2 id="layers">Layers</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>UI runtime</td><td>React 19.0 + React DOM 19.0</td><td>Concurrent rendering, mature ecosystem, no framework overhead.</td></tr>
+        <tr><td>Language</td><td>TypeScript 5.7 (strict)</td><td>The roster and roadmap data are typed; a bad slug or missing field fails the build, not the visitor.</td></tr>
+        <tr><td>Build</td><td>Vite 6.0 + <code>@vitejs/plugin-react</code></td><td>Fast dev loop, three output profiles, plain static HTML at the end.</td></tr>
+        <tr><td>Styling</td><td>Tailwind CSS 4.0 via <code>@tailwindcss/vite</code> + custom CSS</td><td>Utilities for layout; a hand-written token system for everything the brand depends on.</td></tr>
+        <tr><td>Routing</td><td>react-router-dom 7.1</td><td>Nested layout route, 12 pages, dynamic member slugs, 404 handling, hash mode for static hosts.</td></tr>
+        <tr><td>Motion</td><td>framer-motion 11.15</td><td>Scroll-linked In’yō rotation, route transitions, shared layout, staggered reveals.</td></tr>
+        <tr><td>Icons</td><td>lucide-react 0.469</td><td>Consistent 1.5px stroke set; the rest of the geometry is hand-authored SVG.</td></tr>
+        <tr><td>Type</td><td>@fontsource 5.1 (4 families)</td><td>Self-hosted WOFF2; no Google Fonts request, no FOUT from a third-party origin.</td></tr>
+        <tr><td>State</td><td>React context + <code>localStorage</code></td><td>Polarity is the only global state. Everything else is derived from data or local component state.</td></tr>
+        <tr><td>Data</td><td>Typed modules in <code>src/data</code></td><td>Content as code: versioned, reviewable, no CMS to secure or pay for.</td></tr>
+        <tr><td>Hosting</td><td>GitHub Pages (static)</td><td>Free, TLS, global CDN, zero operational surface.</td></tr>
+        <tr><td>CLI</td><td>gh 2.74 + git</td><td>Repo creation, Pages configuration, deployment.</td></tr>
+        <tr><td>QA</td><td>Playwright + Chromium (local)</td><td>Route sweeps, screenshots at six widths, console/network assertions, print-to-PDF checks.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Deliberately absent:</strong> Next.js/SSR, a component library, a CSS-in-JS runtime, analytics, A/B tooling, a headless CMS, icon fonts, jQuery-style plugins, and any animation library beyond Framer Motion.</p>
+
+    <h2 id="tokens">Design tokens</h2>
+    <p>All theme values live as CSS custom properties on <code>html[data-mode]</code>. Components never hard-code a colour, border or timing that already exists as a token. The three polarity modes re-map the same variables, so a mode switch is one attribute change, not a re-render.</p>
+    <table>
+      <thead><tr><th>Group</th><th>Tokens</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Ground / ink</td><td><code>--bg</code>, <code>--fg</code>, <code>--muted</code>, <code>--dim</code></td><td>Re-mapped per mode; contrast checked in each.</td></tr>
+        <tr><td>Neutrals</td><td>#000, #fff, #141414, #2B2B2B, #6E6E6E, #C4C4C4, #F4F4F4</td><td>Closed set. No off-palette greys.</td></tr>
+        <tr><td>Plates</td><td>#4A040E oxblood, #0A1628 abyss, #1E1326 aubergine</td><td>Visual frames only — never UI surfaces or text.</td></tr>
+        <tr><td>Lines</td><td><code>--line</code> 18%, <code>--line-soft</code> 9%</td><td>1px borders; radius 0; no shadows.</td></tr>
+        <tr><td>Type</td><td>Bebas Neue, Special Elite, Pinyon Script, Cormorant Garamond</td><td>Display / metadata / signature / poetic notes. No substitutions.</td></tr>
+        <tr><td>Spacing</td><td>4px base scale</td><td>Section rhythm via <code>clamp()</code>, never fixed breakpoint jumps.</td></tr>
+        <tr><td>Motion</td><td>0.35s, <code>cubic-bezier(0.22,1,0.36,1)</code></td><td>Transform and opacity only; honour <code>prefers-reduced-motion</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="motion">Motion</h2>
+    <p>Motion is used to explain change, not to decorate. Four patterns cover the entire site:</p>
+    <ul>
+      <li><strong>Scroll-linked rotation</strong> — the In’yō mark rotates with progress via <code>useScroll</code> and <code>useTransform</code>; no scroll hijacking.</li>
+      <li><strong>Route transitions</strong> — <code>AnimatePresence mode="wait"</code> holds the exit before the enter; no layout thrash.</li>
+      <li><strong>Staggered reveal</strong> — headline lines and cards enter on <code>whileInView</code>, once, with a 0.06s stagger.</li>
+      <li><strong>Magnetic inversion</strong> — cards flip ink and ground on hover over 0.35s, driven by CSS, not JavaScript.</li>
+    </ul>
+    <p>All of it degrades under reduced motion; none of it blocks input or delays navigation.</p>
+
+    <h2 id="builds">Build targets</h2>
+    <table>
+      <thead><tr><th>Target</th><th>Command</th><th>Output</th><th>Constraints solved</th></tr></thead>
+      <tbody>
+        <tr><td>Server</td><td><code>npm run build</code></td><td><code>dist/</code></td><td>Absolute base; requires SPA rewrite to <code>index.html</code>.</td></tr>
+        <tr><td>GitHub Pages</td><td><code>npm run build:pages</code></td><td><code>dist-pages/</code></td><td>Hash routing, relative base, patched <code>&lt;base href="./"&gt;</code>, no 404 fallback needed.</td></tr>
+        <tr><td>Offline</td><td><code>npm run build:offline</code></td><td><code>dist-offline/</code></td><td>Single IIFE bundle, inlined fonts, classic deferred script — runs from <code>file://</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>The routing switch is one line: <code>window.location.protocol === 'file:' || import.meta.env.VITE_ROUTER === 'hash'</code> selects <code>HashRouter</code>, otherwise <code>BrowserRouter</code>. Public assets resolve through <code>asset()</code>, which joins paths to <code>document.baseURI</code> — that is what lets one code path serve a domain root, a repository sub-path and a local folder.</p>
+
+    <h2 id="repo">Repository map</h2>
+    <table>
+      <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td>src/App.tsx</td><td>Route table: 12 pages, <code>/team/:slug</code>, 404.</td></tr>
+        <tr><td>src/components/</td><td><code>Layout</code> (nav, drawer, footer, cursor), <code>UI</code> primitives, <code>Graphics</code> SVG marks.</td></tr>
+        <tr><td>src/pages/</td><td>One file per page plus <code>MemberPage.tsx</code> and <code>NotFound.tsx</code>.</td></tr>
+        <tr><td>src/data/site.ts</td><td>Arenas, partners, projects, metrics, modules, roadmap content.</td></tr>
+        <tr><td>src/data/team.ts</td><td>The 28-record roster and the <code>Member</code> type.</td></tr>
+        <tr><td>src/index.css</td><td>Design system, polarity themes, print styles.</td></tr>
+        <tr><td>scripts/</td><td>Post-build patchers for Pages and offline HTML.</td></tr>
+        <tr><td>vite.offline.config.ts</td><td>IIFE profile with inlined assets.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="deploy">Deployment</h2>
+    <ol>
+      <li><code>npm run build:pages</code> — type-check, bundle, patch base and favicon paths.</li>
+      <li>Publish <code>dist-pages/</code> to the <code>gh-pages</code> branch.</li>
+      <li>GitHub Pages serves <strong>https://diocese-trees.github.io/discreet/</strong> from that branch.</li>
+    </ol>
+    <p>Documentation and resources are plain static HTML committed to their own repositories and served from <code>main</code>. No build step, no dependencies, no CDN: each hub is one HTML file, one stylesheet, five WOFF2 files and its downloads. That is a deliberate choice — the documents must outlive the application.</p>
+
+    <h2 id="quality">Quality gates</h2>
+    <ul>
+      <li><code>tsc -b</code> must pass with zero errors before any deploy; <code>any</code> is not accepted in shared types.</li>
+      <li>Playwright sweep: all 12 routes plus a member page, at 390 / 768 / 1440 px, asserting zero console errors, zero failed requests and no broken images.</li>
+      <li>Deep-link refresh tested on the hash build — the failure mode that breaks most SPAs on Pages.</li>
+      <li>Print test: roadmap dossier rendered to A4 PDF with navigation and hero hidden.</li>
+      <li>Offline test: <code>file://</code> open, fonts, images, drawer and roadmap exercised.</li>
+    </ul>
+
+    <h2 id="decisions">Decision log</h2>
+    <table>
+      <thead><tr><th>Decision</th><th>Alternative rejected</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Static SPA</td><td>Next.js / SSR</td><td>No dynamic data; SSR adds a server to secure and pay for with no SEO benefit at this scale.</td></tr>
+        <tr><td>Content as typed modules</td><td>Headless CMS</td><td>One maintainer, versioned content, no auth surface, free.</td></tr>
+        <tr><td>Self-hosted fonts</td><td>Google Fonts CDN</td><td>Privacy, no third-party dependency, offline build possible.</td></tr>
+        <tr><td>Hash routing on Pages</td><td>404.html SPA fallback</td><td>Relative assets break under a fallback path; hash routes survive any refresh.</td></tr>
+        <tr><td>Custom CSS tokens</td><td>UI kit / theme preset</td><td>The brand depends on restraint a kit would fight: 1px rules, zero radius, no shadows.</td></tr>
+        <tr><td>Single bundle</td><td>Route-level code splitting</td><td>12 static pages, one shared shell; 182 KB gzipped is an acceptable trade for zero waterfall.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="limits">Known limits</h2>
+    <ul>
+      <li><strong>Bundle size</strong> — ~606 KB raw, warns above Vite’s 500 KB threshold. Splitting is possible but would add a request waterfall for little gain on a static site.</li>
+      <li><strong>No analytics</strong> — deliberate. The executive report names the funnel metrics that still need instrumentation.</li>
+      <li><strong>No CMS</strong> — content changes need a commit. Acceptable at one editor; revisit at three or more.</li>
+      <li><strong>Manual deploy</strong> — no CI workflow yet. A GitHub Actions job running <code>build:pages</code> on push to <code>main</code> is the obvious next step.</li>
+    </ul>
+
+    <h2 id="upgrade">Upgrade path</h2>
+    <ol>
+      <li>Add a GitHub Actions workflow: type-check → build → publish <code>dist-pages</code> to <code>gh-pages</code>.</li>
+      <li>Split <code>MemberPage</code> and <code>Roadmap</code> behind <code>React.lazy</code> if the bundle passes 800 KB.</li>
+      <li>Introduce a generated docs index from Markdown if the document count passes ten.</li>
+      <li>Add aggregate, cookie-free funnel counts only if the executive targets are adopted.</li>
+    </ol>
+
+    <div class="doc-foot">
+      <span>Previous — <a href="./executive-report.html">Executive report →</a></span>
+      <span>Next — <a href="./why-discreet.html">Why D I S C R E E T →</a></span>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="label">D I S C R E E T — documentation</div>
+      <div class="display" style="margin-top:6px">THE OPEN FILE</div>
+      <div class="label" style="margin-top:10px">growth.discreet@gmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label">Designed by Afshan Sohrab — Master of Yin</div>
+      <div class="display" style="font-size:1.2rem;margin-top:6px">AFSHAN SOHRAB</div>
+      <div class="label" style="margin-top:8px">© 2026 D I S C R E E T</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

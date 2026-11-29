@@ -6,6 +6,14 @@ The public documentation for [D I S C R E E T](https://diocese-trees.github.io/d
 career-building initiative operating across schools, colleges, online spaces and
 ongoing projects.
 
+## Papers
+
+Three standalone documents expand the record:
+
+1. **[Executive Report](https://diocese-trees.github.io/discreet-documentation/executive-report.html)** — the case in one sitting: problem, intervention, digital layer, operating model, evidence, targets, risks, next ninety days.
+2. **[Tool Stack](https://diocese-trees.github.io/discreet-documentation/tool-stack.html)** — every layer and version from React 19 to GitHub Pages, with design tokens, motion patterns, build targets, deployment, quality gates, decision log and known limits.
+3. **[Why D I S C R E E T](https://diocese-trees.github.io/discreet-documentation/why-discreet.html)** — the doctrine behind the site: the five borrowed scripts, the split name, the four arenas, the three seats, the refusal, and how each page argues it.
+
 ## Contents
 
 1. **The initiative** — the argument, the three moves, the operating principles.
@@ -22,8 +30,13 @@ ongoing projects.
 ## Structure
 
 ```
-index.html          the full record (self-contained, brand fonts in assets/fonts)
-assets/fonts/       Bebas Neue, Special Elite, Pinyon Script, Cormorant Garamond (SIL OFL)
+index.html                the full record (hub, links the three papers)
+executive-report.html     Document 01 — Executive
+tool-stack.html           Document 02 — Engineering
+why-discreet.html         Document 03 — Doctrine
+assets/docs.css           hub stylesheet
+assets/article.css        article + document-card stylesheet
+assets/fonts/             Bebas Neue, Special Elite, Pinyon Script, Cormorant Garamond (SIL OFL)
 assets/favicon.svg
 ```
 
