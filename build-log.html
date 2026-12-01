@@ -27,10 +27,10 @@
   <div class="wrap">
     <span class="label">Document 04 / Operations</span>
     <h1>BUILD LOG</h1>
-    <p class="standfirst">How the site is protected before it changes, where the shadow copies live, and the quality-of-life queue that is being shipped one item at a time.</p>
+    <p class="standfirst">How the site is protected before it changes, where the shadow copies live, and the eight quality-of-life items, shipped one commit at a time.</p>
     <div class="article-meta">
       <div>Audience<b>Maintainers</b></div>
-      <div>Version<b>1.0 — public</b></div>
+      <div>Version<b>1.1 — QOL shipped</b></div>
       <div>Date<b>1 December 2026</b></div>
       <div>Status<b>Open, updating</b></div>
     </div>
@@ -81,17 +81,17 @@ git push shadowsite gh-pages:main</code></pre>
 
     <section id="queue">
       <div class="label">03 / The queue</div>
-      <h2 class="display">EIGHT QUALITY-OF-LIFE ITEMS</h2>
-      <p>Ordered by impact, each shipped as its own commit with a build and a smoke test before the next one starts.</p>
+      <h2 class="display">EIGHT ITEMS, ALL SHIPPED</h2>
+      <p>Ordered by impact, each shipped as its own commit with a build and a smoke test before the next one started. The live site now carries all eight.</p>
       <div class="cols">
-        <div class="card"><span class="label">01 / Performance</span><p><strong>Route-level code splitting.</strong> The single 595 kB bundle becomes one chunk per page, so a first visit downloads only what it renders.</p></div>
-        <div class="card"><span class="label">02 / Shareability</span><p><strong>Per-page titles, descriptions and share cards.</strong> Every route stops inheriting the homepage metadata.</p></div>
-        <div class="card"><span class="label">03 / The engine</span><p><strong>Roadmap persistence and share links.</strong> Answers survive a refresh and can be sent as a URL.</p></div>
-        <div class="card"><span class="label">04 / Navigation</span><p><strong>Command palette.</strong> A keyboard-first jump to any page, mentor or hero.</p></div>
-        <div class="card"><span class="label">05 / Weight</span><p><strong>Image modernisation.</strong> WebP with source-set widths for the portrait plates.</p></div>
-        <div class="card"><span class="label">06 / Access</span><p><strong>Accessibility pass.</strong> Visible focus, announced route changes, contrast floor on faint labels.</p></div>
-        <div class="card"><span class="label">07 / Contact</span><p><strong>A contact path that works on a phone.</strong> Copy-email affordance beside the mailto link.</p></div>
-        <div class="card"><span class="label">08 / Discoverability</span><p><strong>Sitemap, robots and canonical tags</strong> for the published site.</p></div>
+        <div class="card"><span class="label">01 / Performance</span><p><strong>Route-level code splitting.</strong> The single 595 kB bundle became one chunk per page, so a first visit downloads only what it renders. The shell now weighs 430 kB and each room arrives on demand.</p></div>
+        <div class="card"><span class="label">02 / Shareability</span><p><strong>Per-page titles, descriptions and share cards.</strong> Every route stopped inheriting the homepage metadata. Thirteen share cards live under <code>/og/</code>.</p></div>
+        <div class="card"><span class="label">03 / The engine</span><p><strong>Roadmap persistence and share links.</strong> Answers survive a refresh, restore on return, and travel as a single URL that rebuilds the dossier.</p></div>
+        <div class="card"><span class="label">04 / Navigation</span><p><strong>Command palette.</strong> <code>⌘K</code> or <code>Ctrl K</code> opens from any room; pages, masters and heroes are indexed, arrows move, Enter opens.</p></div>
+        <div class="card"><span class="label">05 / Weight</span><p><strong>Image modernisation.</strong> Every plate ships 480/960/1600 WebP variants through <code>&lt;picture&gt;</code>, with the original jpg as fallback.</p></div>
+        <div class="card"><span class="label">06 / Access</span><p><strong>Accessibility pass.</strong> Solid 2 px focus rings, a polite route announcer, a brighter faint token, and a repaired footer path.</p></div>
+        <div class="card"><span class="label">07 / Contact</span><p><strong>A contact path that works on a phone.</strong> One tap copies <code>growth.discreet@gmail.com</code> on the footer, index, roadmap, partners and gray pages.</p></div>
+        <div class="card"><span class="label">08 / Discoverability</span><p><strong>Sitemap, robots and canonical tags</strong> for the published site. Twelve hash-aware canonicals, a robots file and a dated sitemap.</p></div>
       </div>
     </section>
 
@@ -106,6 +106,16 @@ git push shadowsite gh-pages:main</code></pre>
         <li><strong>Publish.</strong> Copy to <code>gh-pages</code>, push, then mirror to <code>discreet-shadow-site</code>.</li>
         <li><strong>Verify live.</strong> Poll the published bundle hash until it changes, then confirm the new code is inside it.</li>
       </ul>
+      <h3>The record</h3>
+      <pre><code>d668700  SEO: sitemap, robots, hash-aware canonicals
+f1de251  Contact: one-tap copy on five surfaces
+bc28ac7  Access: focus rings, route announcements, contrast
+6211563  Images: WebP srcset for every plate
+eccc56c  Search: Cmd K command palette
+183125e  Roadmap: autosave, restore, shareable dossiers
+3fdee29  Shareability: per-route metadata and 13 cards
+b25f3e1  Perf: one chunk per room</code></pre>
+
     </section>
 
     <section id="why">
