@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build log and QOL queue — D I S C R E E T</title>
+<meta name="description" content="The operational record of D I S C R E E T: backup policy, shadow repositories, and the quality-of-life queue being shipped one item at a time." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/docs.css" />
+<link rel="stylesheet" href="./assets/article.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">D&nbsp;I&nbsp;S&nbsp;C&nbsp;R&nbsp;E&nbsp;E&nbsp;T</a>
+    <nav class="topnav">
+      <a href="https://diocese-trees.github.io/discreet/">Live site ↗</a>
+      <a href="https://diocese-trees.github.io/discreet-resources/">Resources ↗</a>
+      <a href="https://github.com/Diocese-trees/discreet">Source ↗</a>
+      <a class="live" href="./">Documentation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-hero">
+  <div class="wrap">
+    <span class="label">Document 04 / Operations</span>
+    <h1>BUILD LOG</h1>
+    <p class="standfirst">How the site is protected before it changes, where the shadow copies live, and the quality-of-life queue that is being shipped one item at a time.</p>
+    <div class="article-meta">
+      <div>Audience<b>Maintainers</b></div>
+      <div>Version<b>1.0 — public</b></div>
+      <div>Date<b>1 December 2026</b></div>
+      <div>Status<b>Open, updating</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="article">
+  <aside class="article-nav">
+    <a class="back" href="./">← Documentation</a>
+    <span class="label">On this page</span>
+    <a href="#backup">Backup policy</a>
+    <a href="#shadow">Shadow repositories</a>
+    <a href="#queue">The QOL queue</a>
+    <a href="#process">Shipping process</a>
+    <a href="#why">Why these items</a>
+  </aside>
+
+  <main>
+
+    <section id="backup">
+      <div class="label">01 / Safety</div>
+      <h2 class="display">NOTHING SHIPS WITHOUT A WAY BACK</h2>
+      <p>Before the first quality-of-life change, the repository was frozen twice. A tag preserves the exact commit in git history; a zip preserves the entire working tree, including files that never reach git. Both are dated to the day of the change.</p>
+      <div class="cols">
+        <div class="card"><span class="label">Git tag</span><p><code>backup/pre-qol-2026-12-01</code>, pushed to origin and to the shadow mirror. Any file can be restored with a single <code>git checkout</code>.</p></div>
+        <div class="card"><span class="label">Source archive</span><p>A dated zip of the working tree, excluding build outputs and dependencies. Kept outside the repository so a bad deploy cannot erase it.</p></div>
+      </div>
+      <div class="callout"><span class="label">Rule</span><p>A backup that has never been restored is a guess. The tag is verified by listing it on the remote after push.</p></div>
+    </section>
+
+    <section id="shadow">
+      <div class="label">02 / Redundancy</div>
+      <h2 class="display">TWO SHADOW REPOSITORIES</h2>
+      <p>Every push to the working repository is mirrored. If the primary repository is lost, corrupted, or accidentally rewritten, the shadow copy holds both the source and the published build.</p>
+      <div class="cols">
+        <div class="card"><span class="label">discreet-shadow</span><p>Full mirror of the source repository: <code>main</code>, <code>gh-pages</code> and tags. Pushed with <code>git push --mirror</code> after every deploy.</p></div>
+        <div class="card"><span class="label">discreet-shadow-site</span><p>Mirror of the published build only, as <code>main</code>. This is the file-level copy of what learners actually receive.</p></div>
+      </div>
+      <h3>Sync commands</h3>
+      <p>The mirror is not hand-maintained. Two commands run after every production push:</p>
+      <pre><code># source + pages mirror
+git push --mirror shadow
+
+# published-site mirror
+git push shadowsite gh-pages:main</code></pre>
+      <div class="note"><span class="label">Remotes</span><p><code>shadow</code> is configured in the source working copy; <code>shadowsite</code> in the pages working copy. Neither is ever pulled from.</p></div>
+    </section>
+
+    <section id="queue">
+      <div class="label">03 / The queue</div>
+      <h2 class="display">EIGHT QUALITY-OF-LIFE ITEMS</h2>
+      <p>Ordered by impact, each shipped as its own commit with a build and a smoke test before the next one starts.</p>
+      <div class="cols">
+        <div class="card"><span class="label">01 / Performance</span><p><strong>Route-level code splitting.</strong> The single 595 kB bundle becomes one chunk per page, so a first visit downloads only what it renders.</p></div>
+        <div class="card"><span class="label">02 / Shareability</span><p><strong>Per-page titles, descriptions and share cards.</strong> Every route stops inheriting the homepage metadata.</p></div>
+        <div class="card"><span class="label">03 / The engine</span><p><strong>Roadmap persistence and share links.</strong> Answers survive a refresh and can be sent as a URL.</p></div>
+        <div class="card"><span class="label">04 / Navigation</span><p><strong>Command palette.</strong> A keyboard-first jump to any page, mentor or hero.</p></div>
+        <div class="card"><span class="label">05 / Weight</span><p><strong>Image modernisation.</strong> WebP with source-set widths for the portrait plates.</p></div>
+        <div class="card"><span class="label">06 / Access</span><p><strong>Accessibility pass.</strong> Visible focus, announced route changes, contrast floor on faint labels.</p></div>
+        <div class="card"><span class="label">07 / Contact</span><p><strong>A contact path that works on a phone.</strong> Copy-email affordance beside the mailto link.</p></div>
+        <div class="card"><span class="label">08 / Discoverability</span><p><strong>Sitemap, robots and canonical tags</strong> for the published site.</p></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="label">04 / Discipline</div>
+      <h2 class="display">HOW EACH ITEM SHIPS</h2>
+      <p>One item, one commit, one verification pass. Nothing is bundled into a single opaque release.</p>
+      <ul>
+        <li><strong>Build all three targets.</strong> Browser build, hash-routed pages build, offline archive.</li>
+        <li><strong>Smoke test.</strong> Twelve routes at three widths for overflow and console errors.</li>
+        <li><strong>Push source.</strong> Commit to <code>main</code>, then mirror to <code>discreet-shadow</code>.</li>
+        <li><strong>Publish.</strong> Copy to <code>gh-pages</code>, push, then mirror to <code>discreet-shadow-site</code>.</li>
+        <li><strong>Verify live.</strong> Poll the published bundle hash until it changes, then confirm the new code is inside it.</li>
+      </ul>
+    </section>
+
+    <section id="why">
+      <div class="label">05 / Reasoning</div>
+      <h2 class="display">WHY THESE, IN THIS ORDER</h2>
+      <p>The first three items are invisible when working and painful when missing: a slow first load, an ugly shared link, a plan lost on refresh. Navigation and weight follow because they compound as the site grows. Accessibility and contact come before discoverability, since a site that cannot be used or reached cannot be found.</p>
+      <div class="callout"><span class="label">Standard</span><p>Every item must make the site faster, clearer or more useful to a learner on a phone. Anything that only decorates the work is refused.</p></div>
+      <div class="doc-foot">
+        <span><a href="./">← Documentation</a></span>
+        <span><a href="https://diocese-trees.github.io/discreet/">Open the live site ↗</a></span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="label">D I S C R E E T — documentation</div>
+      <div class="display" style="margin-top:6px">THE OPEN FILE</div>
+      <div class="label" style="margin-top:10px">growth.discreet@gmail.com</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label">Designed by Afshan Sohrab — Master of Yin</div>
+      <div class="display" style="font-size:1.2rem;margin-top:6px">AFSHAN SOHRAB</div>
+      <div class="label" style="margin-top:8px">© 2026 D I S C R E E T</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
